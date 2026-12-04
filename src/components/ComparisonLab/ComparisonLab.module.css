@@ -37,7 +37,7 @@
   color: var(--text-secondary);
 }
 
-/* Barra de seleção de cenários (horizontal scroll seguro no mobile) */
+/* Barra de seleção de cenários */
 .tabWrapper {
   margin-top: 2rem;
   border-bottom: 1px solid var(--border-subtle);
@@ -57,7 +57,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.75rem; /* 44px - WCAG 2.5.5 AAA */
+  min-height: 2.75rem; /* 44px */
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
   border: 1px solid var(--border-control);
