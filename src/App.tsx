@@ -1,6 +1,8 @@
 import { AccessibilityBar } from './components/AccessibilityBar/AccessibilityBar';
+import { ComparisonLab } from './components/ComparisonLab/ComparisonLab';
 import { Header } from './components/Header/Header';
 import { HeroSection } from './components/HeroSection/HeroSection';
+import { ScenarioSection } from './components/ScenarioSection/ScenarioSection';
 
 export function App() {
   return (
@@ -12,30 +14,10 @@ export function App() {
 
       <main id="conteudo" tabIndex={-1} className="flex-1">
         <HeroSection />
+        <ScenarioSection />
+        <ComparisonLab />
 
-        {/* Âncoras reservadas para os próximos blocos (mantêm links do menu e skip links válidos) */}
-        <section
-          id="cenario"
-          tabIndex={-1}
-          aria-labelledby="titulo-cenario"
-          className="max-w-[75rem] w-full mx-auto px-4 py-12 border-b border-[var(--border-subtle)]"
-        >
-          <h2 id="titulo-cenario" className="text-xl font-bold text-[var(--text-primary)]">
-            Bloco 3 — O Cenário da Acessibilidade Digital (Em construção)
-          </h2>
-        </section>
-
-        <section
-          id="laboratorio"
-          tabIndex={-1}
-          aria-labelledby="titulo-laboratorio"
-          className="max-w-[75rem] w-full mx-auto px-4 py-12 border-b border-[var(--border-subtle)]"
-        >
-          <h2 id="titulo-laboratorio" className="text-xl font-bold text-[var(--text-primary)]">
-            Bloco 4 — Laboratório Interativo Certo vs. Errado (Em construção)
-          </h2>
-        </section>
-
+        {/* Âncoras reservadas para os Blocos 5 e 6 */}
         <section
           id="glossario"
           tabIndex={-1}

@@ -31,6 +31,14 @@
   /* Layout */
   --container-max: 75rem; /* 1200px */
   --transition-fast: 150ms ease;
+
+  --status-error-bg: #fef2f2;
+  --status-error-border: #991b1b;
+  --status-error-text: #7f1d1d;     /* Contraste 10,7:1 */
+
+  --status-success-bg: #ecfdf5;
+  --status-success-border: #065f46;
+  --status-success-text: #064e3b;   /* Contraste 9,2:1 */
 }
 
 /* Modo Alto Contraste Padronizado */
@@ -56,6 +64,14 @@ html[data-contrast='high'] {
   --focus-ring: #fff333;
   --focus-ring-utility: #fff333;
   --focus-offset-bg: #000000;
+
+  --status-error-bg: #000000;
+  --status-error-border: #ffffff;
+  --status-error-text: #ffffff;
+
+  --status-success-bg: #000000;
+  --status-success-border: #fff333;
+  --status-success-text: #fff333;
 }
 
 /* Desativação de Animações */
