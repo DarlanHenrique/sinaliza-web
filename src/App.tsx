@@ -1,36 +1,60 @@
 import { AccessibilityBar } from './components/AccessibilityBar/AccessibilityBar';
+import { Header } from './components/Header/Header';
+import { HeroSection } from './components/HeroSection/HeroSection';
 
 export function App() {
   return (
     <div className="min-h-dvh flex flex-col">
       <header>
         <AccessibilityBar />
-        {/* Bloco 1: Header principal entrará aqui */}
-        <nav
-          id="menu"
-          tabIndex={-1}
-          aria-label="Navegação principal"
-          className="max-w-[75rem] w-full mx-auto px-4 py-4 border-b border-[var(--border-subtle)]"
-        >
-          <span className="font-bold text-lg text-[var(--text-primary)]">
-            SinalizaWeb — Estrutura Base
-          </span>
-        </nav>
+        <Header />
       </header>
 
-      <main id="conteudo" tabIndex={-1} className="flex-1 max-w-[75rem] w-full mx-auto px-4 py-12">
-        <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-          Guia Prático de Acessibilidade Web para a Comunidade Surda
-        </h1>
-        <p className="mt-4 max-w-[65ch] text-[var(--text-secondary)]">
-          Estrutura inicial validada para navegação por teclado, redimensionamento proporcional,
-          alto contraste e conformidade com WCAG AAA, eMAG 3.1 e ASES.
-        </p>
+      <main id="conteudo" tabIndex={-1} className="flex-1">
+        <HeroSection />
 
-        {/* Âncora reservada para o Bloco 5 (Glossário em Libras) */}
-        <section id="glossario" tabIndex={-1} aria-labelledby="titulo-glossario" className="mt-16">
-          <h2 id="titulo-glossario" className="text-xl font-semibold text-[var(--text-primary)]">
-            Glossário Técnico em Libras (Em construção)
+        {/* Âncoras reservadas para os próximos blocos (mantêm links do menu e skip links válidos) */}
+        <section
+          id="cenario"
+          tabIndex={-1}
+          aria-labelledby="titulo-cenario"
+          className="max-w-[75rem] w-full mx-auto px-4 py-12 border-b border-[var(--border-subtle)]"
+        >
+          <h2 id="titulo-cenario" className="text-xl font-bold text-[var(--text-primary)]">
+            Bloco 3 — O Cenário da Acessibilidade Digital (Em construção)
+          </h2>
+        </section>
+
+        <section
+          id="laboratorio"
+          tabIndex={-1}
+          aria-labelledby="titulo-laboratorio"
+          className="max-w-[75rem] w-full mx-auto px-4 py-12 border-b border-[var(--border-subtle)]"
+        >
+          <h2 id="titulo-laboratorio" className="text-xl font-bold text-[var(--text-primary)]">
+            Bloco 4 — Laboratório Interativo Certo vs. Errado (Em construção)
+          </h2>
+        </section>
+
+        <section
+          id="glossario"
+          tabIndex={-1}
+          aria-labelledby="titulo-glossario"
+          className="max-w-[75rem] w-full mx-auto px-4 py-12 border-b border-[var(--border-subtle)]"
+        >
+          <h2 id="titulo-glossario" className="text-xl font-bold text-[var(--text-primary)]">
+            Bloco 5 — Glossário Técnico em Libras (Em construção)
+          </h2>
+        </section>
+
+        <section
+          id="checklist"
+          tabIndex={-1}
+          aria-labelledby="titulo-checklist"
+          className="max-w-[75rem] w-full mx-auto px-4 py-12"
+        >
+          <h2 id="titulo-checklist" className="text-xl font-bold text-[var(--text-primary)]">
+            Bloco 6 — Checklist para Desenvolvedores (Em construção)
           </h2>
         </section>
       </main>
@@ -40,7 +64,7 @@ export function App() {
         tabIndex={-1}
         className="bg-[var(--bg-utility)] text-[var(--text-utility)] border-t border-[var(--border-utility)] py-8 px-4"
       >
-        <div className="max-w-[75rem] mx-auto text-sm">
+        <div id="sobre-tcc" tabIndex={-1} className="max-w-[75rem] mx-auto text-sm">
           <p>SinalizaWeb — Trabalho de Conclusão de Curso (Sistemas de Informação — UFJF).</p>
         </div>
       </footer>
