@@ -1,13 +1,3 @@
-a,
-button,
-input,
-select,
-textarea,
-summary,
-[tabindex] {
-  border: 2px solid transparent;
-}
-
 a:focus,
 button:focus,
 input:focus,
@@ -15,11 +5,12 @@ select:focus,
 textarea:focus,
 summary:focus,
 [tabindex]:focus {
-  border-color: #1d4ed8;
+  border: 2px solid #1d4ed8;
   outline: 2px solid #1d4ed8;
   outline-offset: 2px;
 }
 
+/* Mantém o anel visível na navegação por teclado (Tab) e oculta apenas no clique do mouse */
 a:focus:not(:focus-visible),
 button:focus:not(:focus-visible),
 input:focus:not(:focus-visible),
