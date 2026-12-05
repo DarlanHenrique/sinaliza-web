@@ -121,3 +121,11 @@ html[data-contrast='high'] .controlBtn:hover:not(:disabled) {
   background-color: #000000;
   border-color: var(--focus-ring-utility);
 }
+
+.skipLink:focus,
+.skipLink:focus-visible,
+.controlBtn:focus,
+.controlBtn:focus-visible {
+  outline: 2px solid var(--focus-ring-utility);
+  outline-offset: 2px;
+}
