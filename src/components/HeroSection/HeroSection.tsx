@@ -110,7 +110,7 @@ export function HeroSection() {
                 >
                   <img
                     src={thumbnailUrl}
-                    alt=""
+                    alt="Capa do vídeo: Como usar acessibilidade web no seu projeto front-end na prática"
                     aria-hidden="true"
                     className={styles.facadeThumb}
                   />
