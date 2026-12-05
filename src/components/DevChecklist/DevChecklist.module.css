@@ -1,6 +1,7 @@
 .section {
   background-color: var(--bg-surface);
-  padding: 4rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 4.5rem 1.5rem;
 }
 
 .container {
@@ -9,13 +10,14 @@
 }
 
 .header {
-  max-width: 65ch;
+  max-width: 46rem;
 }
 
 .eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-accent);
   margin: 0;
@@ -23,16 +25,17 @@
 
 .title {
   margin: 0.5rem 0 0;
-  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
 .subtitle {
   margin: 0.875rem 0 0;
-  font-size: 1.0625rem;
+  font-size: 1.02rem;
   line-height: 1.65;
   color: var(--text-secondary);
 }
@@ -61,6 +64,7 @@
 
 .legend {
   padding: 0 0.5rem;
+  font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -93,12 +97,13 @@
   min-height: 2.75rem; /* 44px */
   padding: 0.875rem 1rem;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .checkbox {
-  width: 1.375rem;
-  height: 1.375rem;
-  margin-top: 0.125rem;
+  width: 1.5rem;  /* 24px (WCAG 2.5.8) */
+  height: 1.5rem; /* 24px (WCAG 2.5.8) */
+  margin-top: 0.0625rem;
   accent-color: var(--color-primary);
   flex-shrink: 0;
   cursor: pointer;
@@ -111,13 +116,15 @@
 }
 
 .checkTitle {
-  font-size: 0.9375rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .checkRule {
-  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--text-secondary);
 }
 
@@ -132,16 +139,25 @@
   gap: 1.25rem;
 }
 
+@media (min-width: 58rem) {
+  .summaryCard {
+    position: sticky;
+    top: 2rem;
+  }
+}
+
 .summaryTitle {
   margin: 0;
-  font-size: 1.1875rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .progressText {
   margin: 0;
-  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -183,6 +199,7 @@
   font-weight: 600;
   text-align: center;
   text-decoration: none;
+  touch-action: manipulation;
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -202,6 +219,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .resetBtn:hover:not(:disabled) {

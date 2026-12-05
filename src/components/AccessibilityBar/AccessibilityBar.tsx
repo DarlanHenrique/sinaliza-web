@@ -1,45 +1,31 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react';
 import styles from './AccessibilityBar.module.css';
+import { FONT_STEPS, useAccessibility } from '../../context/accessibility-context';
 
-const FONT_STEP = 12.5;
-const MIN_FONT_PERCENT = 87.5;
-const DEFAULT_FONT_PERCENT = 100;
-const MAX_FONT_PERCENT = 137.5;
+const MIN_FONT_SCALE = FONT_STEPS[0];
+const DEFAULT_FONT_SCALE = 1;
+const MAX_FONT_SCALE = FONT_STEPS[FONT_STEPS.length - 1];
 
 const SKIP_LINKS = [
   { id: 'conteudo', label: 'Ir para o conteúdo', key: '1' },
   { id: 'menu', label: 'Ir para o menu', key: '2' },
-  { id: 'glossario', label: 'Ir para o glossário', key: '3' },
+  { id: 'busca-glossario', label: 'Ir para a busca', key: '3' },
   { id: 'rodape', label: 'Ir para o rodapé', key: '4' },
 ] as const;
 
 export function AccessibilityBar() {
-  const [fontPercent, setFontPercent] = useState<number>(DEFAULT_FONT_PERCENT);
-  const [highContrast, setHighContrast] = useState<boolean>(() => {
-    return localStorage.getItem('sinaliza-contrast') === 'high';
-  });
-  const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
-    const saved = localStorage.getItem('sinaliza-motion');
-    if (saved) return saved === 'reduced';
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const {
+    highContrast,
+    reducedMotion,
+    fontScale,
+    toggleHighContrast,
+    toggleReducedMotion,
+    increaseFont,
+    decreaseFont,
+    resetFont,
+  } = useAccessibility();
+
   const [announcement, setAnnouncement] = useState<string>('');
-
-  useEffect(() => {
-    document.documentElement.style.fontSize = `${fontPercent}%`;
-  }, [fontPercent]);
-
-  useEffect(() => {
-    const mode = highContrast ? 'high' : 'default';
-    document.documentElement.setAttribute('data-contrast', mode);
-    localStorage.setItem('sinaliza-contrast', mode);
-  }, [highContrast]);
-
-  useEffect(() => {
-    const motion = reducedMotion ? 'reduced' : 'normal';
-    document.documentElement.setAttribute('data-motion', motion);
-    localStorage.setItem('sinaliza-motion', motion);
-  }, [reducedMotion]);
 
   const handleSkipClick = (event: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     const target = document.getElementById(targetId);
@@ -51,40 +37,38 @@ export function AccessibilityBar() {
   };
 
   const handleDecreaseFont = () => {
-    setFontPercent((prev) => {
-      const next = Math.max(MIN_FONT_PERCENT, prev - FONT_STEP);
-      setAnnouncement(`Tamanho do texto reduzido para ${next}%.`);
-      return next;
-    });
+    const idx = FONT_STEPS.indexOf(fontScale);
+    if (idx <= 0) return;
+    const nextScale = FONT_STEPS[idx - 1];
+    decreaseFont();
+    setAnnouncement(`Tamanho do texto reduzido para ${Math.round(nextScale * 1000) / 10}%.`);
   };
 
   const handleResetFont = () => {
-    setFontPercent(DEFAULT_FONT_PERCENT);
+    resetFont();
     setAnnouncement('Tamanho do texto restaurado para 100%.');
   };
 
   const handleIncreaseFont = () => {
-    setFontPercent((prev) => {
-      const next = Math.min(MAX_FONT_PERCENT, prev + FONT_STEP);
-      setAnnouncement(`Tamanho do texto ampliado para ${next}%.`);
-      return next;
-    });
+    const idx = FONT_STEPS.indexOf(fontScale);
+    if (idx >= FONT_STEPS.length - 1) return;
+    const nextScale = FONT_STEPS[idx + 1];
+    increaseFont();
+    setAnnouncement(`Tamanho do texto ampliado para ${Math.round(nextScale * 1000) / 10}%.`);
   };
 
   const handleToggleContrast = () => {
-    setHighContrast((prev) => {
-      const next = !prev;
-      setAnnouncement(next ? 'Modo de alto contraste ativado.' : 'Modo de alto contraste desativado.');
-      return next;
-    });
+    const next = !highContrast;
+    toggleHighContrast();
+    setAnnouncement(
+      next ? 'Modo de alto contraste ativado.' : 'Modo de alto contraste desativado.',
+    );
   };
 
   const handleToggleMotion = () => {
-    setReducedMotion((prev) => {
-      const next = !prev;
-      setAnnouncement(next ? 'Animações desativadas.' : 'Animações ativadas.');
-      return next;
-    });
+    const next = !reducedMotion;
+    toggleReducedMotion();
+    setAnnouncement(next ? 'Animações desativadas.' : 'Animações ativadas.');
   };
 
   return (
@@ -116,7 +100,7 @@ export function AccessibilityBar() {
               type="button"
               className={styles.controlBtn}
               onClick={handleDecreaseFont}
-              disabled={fontPercent <= MIN_FONT_PERCENT}
+              disabled={fontScale <= MIN_FONT_SCALE}
               aria-label="Diminuir tamanho do texto"
             >
               A-
@@ -125,7 +109,7 @@ export function AccessibilityBar() {
               type="button"
               className={styles.controlBtn}
               onClick={handleResetFont}
-              disabled={fontPercent === DEFAULT_FONT_PERCENT}
+              disabled={fontScale === DEFAULT_FONT_SCALE}
               aria-label="Restaurar tamanho padrão do texto"
             >
               A
@@ -134,7 +118,7 @@ export function AccessibilityBar() {
               type="button"
               className={styles.controlBtn}
               onClick={handleIncreaseFont}
-              disabled={fontPercent >= MAX_FONT_PERCENT}
+              disabled={fontScale >= MAX_FONT_SCALE}
               aria-label="Aumentar tamanho do texto"
             >
               A+

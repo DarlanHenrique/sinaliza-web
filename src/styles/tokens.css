@@ -94,3 +94,263 @@ html[data-motion='reduced'] *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* === Extensão de Camadas, Elevação e Motion === */
+:root {
+  --bg-subtle: #f1f5f9;
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.06), 0 4px 12px rgba(17, 24, 39, 0.04);
+  --shadow-card-hover: 0 10px 25px -5px rgba(15, 76, 129, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.06);
+
+  --font-scale: 1;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 280ms;
+  --duration-reveal: 520ms;
+  --reveal-distance: 14px;
+  --hover-lift: -3px;
+}
+
+html[data-contrast='high'] {
+  --bg-subtle: #000000;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+}
+
+html[data-motion='reduced'] {
+  --reveal-distance: 0px;
+  --hover-lift: 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    --reveal-distance: 0px;
+    --hover-lift: 0px;
+  }
+}
+
+html {
+  font-size: calc(100% * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+/* Fundo arquitetural sutil para alternar ritmo visual entre seções */
+.surface-architectural-grid {
+  background-color: var(--bg-subtle);
+  background-image: radial-gradient(rgba(15, 76, 129, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-contrast='high'] .surface-architectural-grid {
+  background-image: none;
+}
+
+/* Elevação tátil nos cards sem alterar estrutura */
+.sinaliza-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    border-color var(--transition-fast);
+}
+
+.sinaliza-card:hover,
+.sinaliza-card:focus-within {
+  transform: translateY(var(--hover-lift));
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-primary);
+}
+
+/* Anel de foco duplo de alto contraste */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-offset-bg);
+}
+
+/* Evita que a barra superior cubra o título ao usar âncoras */
+[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+
+:root {
+  /* === Tipografia de Três Vozes === */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* === Superfícies Editoriais em Camadas === */
+  --bg-page: #f8f7f4;         /* Papel editorial quente (reduz fadiga visual) */
+  --bg-surface: #ffffff;      /* Superfície elevada de leitura */
+  --bg-subtle: #efece6;       /* Plano contrastante entre seções */
+  --bg-utility: #0f172a;      /* Barra superior de acessibilidade */
+
+  /* === Textos com Contraste WCAG AAA (>= 7:1) === */
+  --text-primary: #111827;    /* 16,8:1 sobre --bg-page | 17,7:1 sobre #ffffff */
+  --text-secondary: #374151;  /*  9,6:1 sobre --bg-page | 10,3:1 sobre #ffffff */
+  --text-utility: #f9fafb;    /* 17,7:1 sobre --bg-utility */
+
+  /* === Ações Institucionais + Sinalização Visuoespacial === */
+  --color-primary: #0a4d8c;         /* 8,56:1 com texto #ffffff (AAA) */
+  --color-primary-hover: #073766;
+  --color-on-primary: #ffffff;
+
+  --color-accent: #115e59;          /* 7,6:1 com texto #ffffff (AAA) */
+  --color-link: #0a4d8c;
+
+  --color-signal-text: #78350f;     /* 9,6:1 sobre #ffffff | 8,9:1 sobre #f8f7f4 (AAA) */
+  --color-signal-bar: #b45309;      /* 5,02:1 não-textual sobre #ffffff (WCAG 1.4.11) */
+  --color-signal-bg: #fffbeb;
+  --color-signal-border: #d97706;
+
+  /* === Bordas, Elevação e Foco === */
+  --border-subtle: #d6d3cd;
+  --border-control: #6b7280;        /* >= 4,5:1 sobre --bg-surface */
+  --border-utility: #334155;
+  --focus-ring: #0a4d8c;
+  --focus-ring-utility: #facc15;
+  --focus-offset-bg: #ffffff;
+
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.05), 0 6px 16px -4px rgba(17, 24, 39, 0.06);
+  --shadow-card-hover: 0 14px 28px -6px rgba(10, 77, 140, 0.14), 0 4px 10px -2px rgba(17, 24, 39, 0.06);
+
+  /* === Layout, Escala e Coreografia === */
+  --container-max: 75rem; /* 1200px */
+  --font-scale: 1;
+  --transition-fast: 160ms ease;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 280ms;
+  --duration-reveal: 520ms;
+  --reveal-distance: 14px;
+  --hover-lift: -3px;
+
+  --status-error-bg: #fef2f2;
+  --status-error-border: #991b1b;
+  --status-error-text: #7f1d1d;
+
+  --status-success-bg: #ecfdf5;
+  --status-success-border: #065f46;
+  --status-success-text: #064e3b;
+}
+
+/* === Modo Alto Contraste Padronizado (e-MAG 3.1 Seção 4.2) === */
+html[data-contrast='high'] {
+  --bg-page: #000000;
+  --bg-surface: #000000;
+  --bg-subtle: #000000;
+  --bg-utility: #000000;
+
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-utility: #ffffff;
+
+  --color-primary: #fff333;
+  --color-primary-hover: #ffffff;
+  --color-on-primary: #000000;
+
+  --color-accent: #fff333;
+  --color-link: #fff333;
+
+  --color-signal-text: #fff333;
+  --color-signal-bar: #fff333;
+  --color-signal-bg: #000000;
+  --color-signal-border: #ffffff;
+
+  --border-subtle: #ffffff;
+  --border-control: #ffffff;
+  --border-utility: #ffffff;
+  --focus-ring: #fff333;
+  --focus-ring-utility: #fff333;
+  --focus-offset-bg: #000000;
+
+  --shadow-card: none;
+  --shadow-card-hover: none;
+
+  --status-error-bg: #000000;
+  --status-error-border: #ffffff;
+  --status-error-text: #ffffff;
+
+  --status-success-bg: #000000;
+  --status-success-border: #fff333;
+  --status-success-text: #fff333;
+}
+
+/* === Desativação Global de Animações === */
+html[data-motion='reduced'] {
+  --reveal-distance: 0px;
+  --hover-lift: 0px;
+}
+
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='normal']) {
+    --reveal-distance: 0px;
+    --hover-lift: 0px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  font-size: calc(100% * var(--font-scale));
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* === Superfície Arquitetural Pontilhada === */
+.surface-architectural-grid {
+  background-color: var(--bg-subtle);
+  background-image: radial-gradient(rgba(10, 77, 140, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-contrast='high'] .surface-architectural-grid {
+  background-image: none;
+}
+
+/* === Cartão Elevado Interativo === */
+.sinaliza-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    border-color var(--transition-fast);
+}
+
+.sinaliza-card:hover,
+.sinaliza-card:focus-within {
+  transform: translateY(var(--hover-lift));
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-primary);
+}
+
+/* === Anel de Foco Duplo de Alto Contraste (WCAG 2.4.13 AAA) === */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-offset-bg);
+}
+
+[id] {
+  scroll-margin-top: 6.5rem;
+}

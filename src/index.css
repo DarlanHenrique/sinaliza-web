@@ -3,11 +3,6 @@
 
 @layer base {
   html {
-    font-family: var(--font-sans);
-    font-size: 100%; /* 16px base, escalável via A- / A+ */
-    background-color: var(--bg-page);
-    color: var(--text-primary);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -20,26 +15,15 @@
     color: var(--text-primary);
   }
 
-  /* Anel de foco evidente em toda a aplicação */
-  :focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  /* Garante que alvos de âncora e skip links não fiquem escondidos no topo  */
-  [id] {
-    scroll-margin-top: 6rem;
-  }
-
-  main:focus,
-  nav:focus,
-  section:focus,
-  footer:focus {
-    outline: none;
+  main:focus-visible,
+  nav:focus-visible,
+  section:focus-visible,
+  footer:focus-visible {
+    outline: 2px dashed var(--focus-ring);
+    outline-offset: -4px;
   }
 }
 
-/* Classe utilitária acessível para leitores de tela */
 .sr-only {
   position: absolute;
   width: 1px;

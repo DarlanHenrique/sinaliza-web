@@ -7,26 +7,29 @@ import { HeroSection } from './components/HeroSection/HeroSection';
 import { LibrasGlossary } from './components/LibrasGlossary/LibrasGlossary';
 import { ScenarioSection } from './components/ScenarioSection/ScenarioSection';
 import { VLibrasWidget } from './components/VLibras/VLibrasWidget';
+import { AccessibilityProvider } from './context/AccessibilityContext';
 
 export function App() {
   return (
-    <div className="min-h-dvh flex flex-col">
-      <header>
-        <AccessibilityBar />
-        <Header />
-      </header>
+    <AccessibilityProvider>
+      <div className="min-h-dvh flex flex-col">
+        <header>
+          <AccessibilityBar />
+          <Header />
+        </header>
 
-      <main id="conteudo" tabIndex={-1} className="flex-1">
-        <HeroSection />
-        <ScenarioSection />
-        <ComparisonLab />
-        <LibrasGlossary />
-        <DevChecklist />
-      </main>
+        <main id="conteudo" tabIndex={-1} className="flex-1">
+          <HeroSection />
+          <ScenarioSection />
+          <ComparisonLab />
+          <LibrasGlossary />
+          <DevChecklist />
+        </main>
 
-      <Footer />
-      <VLibrasWidget />
-    </div>
+        <Footer />
+        <VLibrasWidget />
+      </div>
+    </AccessibilityProvider>
   );
 }
 

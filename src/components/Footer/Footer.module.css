@@ -2,7 +2,7 @@
   background-color: var(--bg-utility);
   color: var(--text-utility);
   border-top: 1px solid var(--border-utility);
-  padding: 3.5rem 1rem 2rem;
+  padding: 3.5rem 1.5rem 2rem;
 }
 
 .container {
@@ -24,6 +24,7 @@
 
 .colTitle {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 1.0625rem;
   font-weight: 700;
   color: var(--text-utility);
@@ -61,6 +62,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .footerLink:hover,
@@ -99,6 +101,7 @@
   border: 2px solid var(--border-control);
   background-color: var(--bg-surface);
   color: var(--text-primary);
+  overscroll-behavior: contain;
 }
 
 .dialog::backdrop {
@@ -123,14 +126,15 @@
 
 .dialogTitle {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 800;
   color: var(--text-primary);
 }
 
 .closeBtn {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
+  min-width: 2.75rem;  /* 44px */
+  min-height: 2.75rem; /* 44px */
   padding: 0.375rem 0.75rem;
   border-radius: 0.5rem;
   border: 1px solid var(--border-control);
@@ -140,6 +144,7 @@
   font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .dialogBody {
