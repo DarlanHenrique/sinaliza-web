@@ -97,7 +97,9 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className={styles.footerLink}
                 >
-                  W3C WCAG 2.2 <span lang="en">Specification</span> (abre em nova aba)
+                  <span lang="en">
+                    W3C WCAG 2.2 Specification <span lang="pt-BR">(abre em nova aba)</span> 
+                  </span>
                 </a>
               </li>
               <li>
